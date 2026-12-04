@@ -10,13 +10,11 @@ Consulta un RUC o una cédula, emite los seis comprobantes electrónicos de Ecua
 
 ## Instalación
 
-Necesitas Python 3.11 o posterior. Instala el SDK desde el repositorio en el entorno de tu aplicación:
+Necesitas Python 3.11 o posterior. Instala el SDK desde PyPI en el entorno de tu aplicación:
 
 ```bash
-python -m pip install "fiscalbase @ git+https://github.com/fiscalbase/sdk-python.git@main"
+python -m pip install fiscalbase
 ```
-
-Para fijar la versión que probaste, sustituye `main` por el SHA del commit. También puedes clonar el repositorio y ejecutar `python -m pip install .` en su raíz.
 
 ## Consulta un contribuyente
 
@@ -159,4 +157,4 @@ El generador lee únicamente `spec/openapi.json`. Si actualizas el contrato, con
 
 ## In English
 
-Install from the Git repository with Python 3.11+. Use `await fb.taxpayers.lookup("1790012345001")` for a read-only Sandbox lookup. To invoice an order, preview it, issue it with a stable idempotency key, and wait for a verified `invoice.authorized` event before delivering the XML or PDF. The async client covers the complete public v1 API.
+Install from PyPI with Python 3.11+ (`pip install fiscalbase`). Use `await fb.taxpayers.lookup("1790012345001")` for a read-only Sandbox lookup. To invoice an order, preview it, issue it with a stable idempotency key, and wait for a verified `invoice.authorized` event before delivering the XML or PDF. The async client covers the complete public v1 API.
