@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fiscalbase"
+version = "1.0.0"
+description = "Cliente Python de la API de facturación electrónica de Fiscalbase"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28.1,<0.29", "standardwebhooks>=1.4.2,<2"]
+
+[project.urls]
+Repository = "https://github.com/fiscalbase/sdk-python"
+Documentation = "https://docs.fiscalbase.io/reference"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "pytest-asyncio>=0.25", "ruff>=0.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fiscalbase"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src/fiscalbase", "tests/typecheck.py"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
