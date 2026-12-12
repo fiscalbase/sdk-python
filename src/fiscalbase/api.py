@@ -678,6 +678,14 @@ class API:
             "GET", f"/v1/ec/received-documents/{segment(id)}/xml", mode="text"
         )
 
+    async def ec_set_settlement_tax_support(
+        self, id: str, body: t.EcSetSettlementTaxSupportBody
+    ) -> Result[None]:
+        "Set a purchase settlement's tax support"
+        return await self._transport.request(
+            "PUT", f"/v1/ec/purchase-settlements/{segment(id)}/tax-support", body=body, mode="empty"
+        )
+
     async def ec_get_ats(self, period: str) -> Result[t.Ats]:
         "Preview an ATS"
         return await self._transport.request("GET", f"/v1/ec/ats/{segment(period)}", mode="json")
@@ -849,31 +857,6 @@ class API:
         "Your business's plan and usage for the month"
         return await self._transport.request("GET", "/v1/usage", mode="json")
 
-    async def ec_list_held_documents(
-        self, query: t.EcListHeldDocumentsQuery | None = None
-    ) -> Result[t.HeldDocumentList]:
-        "List the held sales"
-        return await self._transport.request(
-            "GET", "/v1/ec/held-documents", query=query, mode="json"
-        )
-
-    async def ec_get_held_document(self, id: str) -> Result[t.HeldDocument]:
-        "Retrieve a held sale"
-        return await self._transport.request(
-            "GET", f"/v1/ec/held-documents/{segment(id)}", mode="json"
-        )
-
-    async def ec_discard_held_document(
-        self, id: str, *, idempotency_key: str | None = None
-    ) -> Result[t.HeldDocument]:
-        "Discard a held sale"
-        return await self._transport.request(
-            "POST",
-            f"/v1/ec/held-documents/{segment(id)}/discard",
-            headers={"idempotency-key": key(idempotency_key, required=False)},
-            mode="json",
-        )
-
     async def ec_get_business(self, id: str) -> Result[t.Business]:
         "Get a business"
         return await self._transport.request("GET", f"/v1/ec/businesses/{segment(id)}", mode="json")
@@ -1020,9 +1003,13 @@ class API:
             "PATCH", f"/v1/ec/drafts/{segment(id)}", body=body, mode="json"
         )
 
-    async def ec_delete_draft(self, id: str) -> Result[None]:
+    async def ec_delete_draft(
+        self, id: str, query: t.EcDeleteDraftQuery | None = None
+    ) -> Result[None]:
         "Delete a draft"
-        return await self._transport.request("DELETE", f"/v1/ec/drafts/{segment(id)}", mode="empty")
+        return await self._transport.request(
+            "DELETE", f"/v1/ec/drafts/{segment(id)}", query=query, mode="empty"
+        )
 
     async def ec_issue_draft(
         self,

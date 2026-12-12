@@ -1707,6 +1707,12 @@ class PurchaseSettlement(TypedDict):
     negotiable: PurchaseSettlementNegotiable | None
     fiscal_machine: PurchaseSettlementFiscalMachine | None
     additional_info: list[PurchaseSettlementAdditionalInfoItem]
+    tax_support: (
+        Literal[
+            "10", "11", "12", "13", "14", "15", "01", "02", "03", "04", "05", "06", "07", "08", "09"
+        ]
+        | None
+    )
     created_at: str
     updated_at: str
 
@@ -1740,34 +1746,6 @@ class Collection(TypedDict):
 
 class CollectionResult(Collection):
     receivable: Receivable
-
-
-class HeldDocumentFailure(TypedDict):
-    code: str
-    message: str
-    params: dict[str, str | float | bool | list[str | float]]
-
-
-class HeldDocument(TypedDict):
-    object: Literal["held_document"]
-    id: str
-    business_id: str
-    environment: Literal["live"]
-    type: Literal[
-        "invoice",
-        "credit_note",
-        "debit_note",
-        "withholding",
-        "delivery_note",
-        "purchase_settlement",
-    ]
-    status: Literal["held", "issued", "discarded", "failed"]
-    channel: Literal["api", "console"]
-    request: dict[str, object]
-    document_id: str | None
-    failure: HeldDocumentFailure | None
-    created_at: str
-    updated_at: str
 
 
 class ImportStatusTransitions(TypedDict):
@@ -6156,6 +6134,7 @@ class ResubmitInvoice(TypedDict):
     iva_refunds: NotRequired[list[ResubmitInvoiceIvaRefundsItem]]
     fiscal_machine: NotRequired[ResubmitInvoiceFiscalMachine]
     additional_info: NotRequired[list[ResubmitInvoiceAdditionalInfoItem]]
+    allow_negative_stock: NotRequired[bool]
     collect_later: NotRequired[bool]
     metadata: NotRequired[dict[str, str]]
     deliver_to: NotRequired[ResubmitInvoiceDeliverTo]
@@ -9992,6 +9971,7 @@ class ResubmitPurchaseSettlement(TypedDict):
 
 
 class ReturnableLine(TypedDict):
+    product_id: str | None
     line_index: int
     code: str | None
     description: str
@@ -10184,6 +10164,7 @@ class Product(TypedDict):
     price_with_iva: str | None
     unit_price: str | None
     currency: str
+    tourism_service: bool
     sold_by: Literal["unit", "weight", "open_price"]
     barcode: str | None
     code: str | None
@@ -10202,11 +10183,15 @@ class Product(TypedDict):
     updated_at: str
 
 
-class ProductList(TypedDict):
+class ProductPage(TypedDict):
     object: Literal["list"]
     data: list[Product]
     next_cursor: str | None
     prev_cursor: str | None
+
+
+class ProductList(ProductPage):
+    fallback: NotRequired[ProductPage]
 
 
 class CreateProductTaxesItemVariant1(TypedDict):
@@ -10321,6 +10306,7 @@ class CreateProduct(TypedDict):
     category_id: NotRequired[str]
     favorite: NotRequired[bool]
     position: NotRequired[int]
+    tourism_service: NotRequired[bool]
     tracks_stock: NotRequired[bool]
 
 
@@ -10438,6 +10424,7 @@ class UpdateProduct(TypedDict):
     category_id: NotRequired[str | None]
     favorite: NotRequired[bool]
     position: NotRequired[int]
+    tourism_service: NotRequired[bool]
     tracks_stock: NotRequired[bool]
     archived: NotRequired[bool]
 
@@ -10478,7 +10465,7 @@ class StockLevelList(TypedDict):
 
 
 class StockMovementSource(TypedDict):
-    type: Literal["document", "held_document", "adjustment"]
+    type: Literal["document", "adjustment"]
     id: str
     document_type: (
         Literal[
@@ -10788,7 +10775,7 @@ class SriInvoiceBuyer(TypedDict):
 
 class SriInvoiceAuthorization(TypedDict):
     number: str
-    authorized_at: str
+    authorized_at: str | None
 
 
 class SriInvoiceTaxesItemVariant1(TypedDict):
@@ -11599,7 +11586,6 @@ class Quota(TypedDict):
     remaining: int | None
     reached: bool
     resets_on: str
-    held: int
     bigger_plan: QuotaBiggerPlan | None
 
 
@@ -11725,8 +11711,6 @@ class WebhookEndpoint(TypedDict):
             "invoice.withholding_removed",
             "invoice.collected",
             "invoice.fell_overdue",
-            "held_document.issued",
-            "held_document.failed",
             "quote.created",
             "quote.updated",
             "quote.sent",
@@ -11799,8 +11783,6 @@ class CreateWebhookEndpoint(TypedDict):
                 "invoice.withholding_removed",
                 "invoice.collected",
                 "invoice.fell_overdue",
-                "held_document.issued",
-                "held_document.failed",
                 "quote.created",
                 "quote.updated",
                 "quote.sent",
@@ -11870,8 +11852,6 @@ class UpdateWebhookEndpoint(TypedDict):
                 "invoice.withholding_removed",
                 "invoice.collected",
                 "invoice.fell_overdue",
-                "held_document.issued",
-                "held_document.failed",
                 "quote.created",
                 "quote.updated",
                 "quote.sent",
@@ -11900,13 +11880,6 @@ class Event(TypedDict):
     api_version: Literal["1"]
     timestamp: str
     data: dict[str, object]
-
-
-class HeldDocumentList(TypedDict):
-    object: Literal["list"]
-    data: list[HeldDocument]
-    next_cursor: str | None
-    prev_cursor: str | None
 
 
 class UpdateBusiness(TypedDict):
@@ -11997,6 +11970,7 @@ class EstablishmentEffectiveLogo(TypedDict):
 class Establishment(TypedDict):
     id: str
     object: Literal["establishment"]
+    tourism_iva_enabled: bool
     registry_closed: bool
     business_id: str
     code: str
@@ -12163,6 +12137,7 @@ class DraftList(TypedDict):
 
 
 class UpdateDraft(TypedDict):
+    expected_updated_at: NotRequired[str]
     document: dict[str, object]
 
 
@@ -12296,6 +12271,7 @@ EcListProductsQuery = TypedDict(
         "category_id": NotRequired[str],
         "barcode": NotRequired[str],
         "favorite": NotRequired[Literal["true", "false"]],
+        "fallback": NotRequired[Literal["all"]],
         "archived": NotRequired[Literal["true", "false"]],
         "created_at[gte]": NotRequired[str],
         "created_at[lte]": NotRequired[str],
@@ -12452,6 +12428,15 @@ EcListReceivedDocumentsQuery = TypedDict(
 )
 
 
+class EcSetSettlementTaxSupportBody(TypedDict):
+    tax_support: (
+        Literal[
+            "10", "11", "12", "13", "14", "15", "01", "02", "03", "04", "05", "06", "07", "08", "09"
+        ]
+        | None
+    )
+
+
 class EcListCatalogEntriesQuery(TypedDict):
     limit: NotRequired[int]
     cursor: NotRequired[str]
@@ -12491,19 +12476,6 @@ ListWebhookEndpointsQuery = TypedDict(
 class StreamEventsQuery(TypedDict):
     cursor: NotRequired[str]
     types: NotRequired[str]
-
-
-EcListHeldDocumentsQuery = TypedDict(
-    "EcListHeldDocumentsQuery",
-    {
-        "limit": NotRequired[int],
-        "cursor": NotRequired[str],
-        "created_at[gte]": NotRequired[str],
-        "created_at[lte]": NotRequired[str],
-        "updated_at[gte]": NotRequired[str],
-        "updated_at[lte]": NotRequired[str],
-    },
-)
 
 
 EcListSeriesQuery = TypedDict(
@@ -12674,6 +12646,10 @@ EcListDraftsQuery = TypedDict(
         "updated_at[lte]": NotRequired[str],
     },
 )
+
+
+class EcDeleteDraftQuery(TypedDict):
+    expected_updated_at: NotRequired[str]
 
 
 EcListQuotesQuery = TypedDict(
@@ -12966,24 +12942,6 @@ class InvoiceFellOverdueEvent(TypedDict):
     data: Invoice
 
 
-class HeldDocumentIssuedEvent(TypedDict):
-    id: str
-    type: Literal["held_document.issued"]
-    api_version: Literal["1"]
-    timestamp: str
-    replay: NotRequired[Literal[True]]
-    data: HeldDocument
-
-
-class HeldDocumentFailedEvent(TypedDict):
-    id: str
-    type: Literal["held_document.failed"]
-    api_version: Literal["1"]
-    timestamp: str
-    replay: NotRequired[Literal[True]]
-    data: HeldDocument
-
-
 class ImportCompletedEvent(TypedDict):
     id: str
     type: Literal["import.completed"]
@@ -13204,8 +13162,6 @@ KnownEvent = (
     | InvoiceWithholdingRemovedEvent
     | InvoiceCollectedEvent
     | InvoiceFellOverdueEvent
-    | HeldDocumentIssuedEvent
-    | HeldDocumentFailedEvent
     | ImportCompletedEvent
     | ImportFailedEvent
     | ReceivedDocumentCreatedEvent
@@ -13262,8 +13218,6 @@ EVENT_NAMES = frozenset(
         "invoice.withholding_removed",
         "invoice.collected",
         "invoice.fell_overdue",
-        "held_document.issued",
-        "held_document.failed",
         "import.completed",
         "import.failed",
         "received_document.created",
