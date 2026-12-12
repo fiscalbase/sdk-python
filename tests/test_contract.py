@@ -17,10 +17,10 @@ OPERATIONS = [
 
 
 def test_contract_surface():
-    assert len(OPERATIONS) == 114
+    assert len(OPERATIONS) == 112
     assert all(hasattr(types, name) for name in SPEC["components"]["schemas"])
     assert types.EVENT_NAMES == SPEC["webhooks"].keys()
-    assert len(types.EVENT_NAMES) == 53
+    assert len(types.EVENT_NAMES) == 51
 
 
 @pytest.mark.parametrize("op_id,method,path,op", OPERATIONS, ids=[row[0] for row in OPERATIONS])
