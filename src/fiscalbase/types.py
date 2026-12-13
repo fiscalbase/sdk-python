@@ -2308,7 +2308,7 @@ class ReceivedInvoice(TypedDict):
     sri_status: Literal["authorized", "annulment_pending", "annulled"]
     verification: Literal["sri", "listed", "signature", "unconfirmed"]
     xml_status: Literal["available", "pending", "missing", "out_of_window"]
-    sources: list[Literal["report", "xml"]]
+    sources: list[Literal["report", "xml", "sync"]]
     subtotal: str | None
     taxes: list[
         ReceivedInvoiceTaxesItemVariant1
@@ -2568,7 +2568,7 @@ class ReceivedCreditNote(TypedDict):
     sri_status: Literal["authorized", "annulment_pending", "annulled"]
     verification: Literal["sri", "listed", "signature", "unconfirmed"]
     xml_status: Literal["available", "pending", "missing", "out_of_window"]
-    sources: list[Literal["report", "xml"]]
+    sources: list[Literal["report", "xml", "sync"]]
     subtotal: str | None
     taxes: list[
         ReceivedCreditNoteTaxesItemVariant1
@@ -2848,7 +2848,7 @@ class ReceivedDebitNote(TypedDict):
     sri_status: Literal["authorized", "annulment_pending", "annulled"]
     verification: Literal["sri", "listed", "signature", "unconfirmed"]
     xml_status: Literal["available", "pending", "missing", "out_of_window"]
-    sources: list[Literal["report", "xml"]]
+    sources: list[Literal["report", "xml", "sync"]]
     subtotal: str | None
     taxes: list[
         ReceivedDebitNoteTaxesItemVariant1
@@ -3372,7 +3372,7 @@ class ReceivedWithholding(TypedDict):
     sri_status: Literal["authorized", "annulment_pending", "annulled"]
     verification: Literal["sri", "listed", "signature", "unconfirmed"]
     xml_status: Literal["available", "pending", "missing", "out_of_window"]
-    sources: list[Literal["report", "xml"]]
+    sources: list[Literal["report", "xml", "sync"]]
     subtotal: str | None
     taxes: list[
         ReceivedWithholdingTaxesItemVariant1
@@ -3609,7 +3609,7 @@ class ReceivedDeliveryNote(TypedDict):
     sri_status: Literal["authorized", "annulment_pending", "annulled"]
     verification: Literal["sri", "listed", "signature", "unconfirmed"]
     xml_status: Literal["available", "pending", "missing", "out_of_window"]
-    sources: list[Literal["report", "xml"]]
+    sources: list[Literal["report", "xml", "sync"]]
     subtotal: str | None
     taxes: list[
         ReceivedDeliveryNoteTaxesItemVariant1
@@ -4037,7 +4037,7 @@ class ReceivedPurchaseSettlement(TypedDict):
     sri_status: Literal["authorized", "annulment_pending", "annulled"]
     verification: Literal["sri", "listed", "signature", "unconfirmed"]
     xml_status: Literal["available", "pending", "missing", "out_of_window"]
-    sources: list[Literal["report", "xml"]]
+    sources: list[Literal["report", "xml", "sync"]]
     subtotal: str | None
     taxes: list[
         ReceivedPurchaseSettlementTaxesItemVariant1
@@ -4114,6 +4114,48 @@ ReceivedDocumentUpdatedData = (
     | ReceivedDocumentUpdatedDataReceivedWithholding
     | ReceivedDocumentUpdatedDataReceivedDeliveryNote
     | ReceivedDocumentUpdatedDataReceivedPurchaseSettlement
+)
+
+
+class SriSyncCounts(TypedDict):
+    found: int
+    stored: int
+    duplicates: int
+    skipped: int
+    failed: int
+
+
+class SriSyncProgress(TypedDict):
+    completed_months: int
+    total_months: int
+    received_through: str | None
+
+
+class SriSyncRunTriggeredBy(TypedDict):
+    type: Literal["person", "api_key", "schedule"]
+    id: str | None
+
+
+SriSyncRun = TypedDict(
+    "SriSyncRun",
+    {
+        "object": Literal["sri_sync"],
+        "id": str,
+        "business_id": str,
+        "environment": Literal["live"],
+        "from": str,
+        "to": str,
+        "status": Literal[
+            "queued", "running", "synced", "rejected", "needs_verification", "failed"
+        ],
+        "counts": SriSyncCounts | None,
+        "progress": SriSyncProgress,
+        "triggered_by": SriSyncRunTriggeredBy,
+        "started_at": str | None,
+        "finished_at": str | None,
+        "created_at": str,
+        "updated_at": str,
+    },
 )
 
 
@@ -11695,6 +11737,9 @@ class WebhookEndpoint(TypedDict):
             "import.failed",
             "received_document.created",
             "received_document.updated",
+            "sri_sync.completed",
+            "sri_sync.failed",
+            "sri_sync.needs_verification",
             "series.created",
             "series.gap_detected",
             "series.duplicate_detected",
@@ -11767,6 +11812,9 @@ class CreateWebhookEndpoint(TypedDict):
                 "import.failed",
                 "received_document.created",
                 "received_document.updated",
+                "sri_sync.completed",
+                "sri_sync.failed",
+                "sri_sync.needs_verification",
                 "series.created",
                 "series.gap_detected",
                 "series.duplicate_detected",
@@ -11836,6 +11884,9 @@ class UpdateWebhookEndpoint(TypedDict):
                 "import.failed",
                 "received_document.created",
                 "received_document.updated",
+                "sri_sync.completed",
+                "sri_sync.failed",
+                "sri_sync.needs_verification",
                 "series.created",
                 "series.gap_detected",
                 "series.duplicate_detected",
@@ -12086,6 +12137,18 @@ class ImportItem(TypedDict):
 class ImportItemList(TypedDict):
     object: Literal["list"]
     data: list[ImportItem]
+    next_cursor: str | None
+    prev_cursor: str | None
+
+
+CreateSriSync = TypedDict(
+    "CreateSriSync", {"from": NotRequired[str], "to": NotRequired[str], "force": NotRequired[bool]}
+)
+
+
+class SriSyncRunList(TypedDict):
+    object: Literal["list"]
+    data: list[SriSyncRun]
     next_cursor: str | None
     prev_cursor: str | None
 
@@ -12615,6 +12678,19 @@ EcListImportItemsQuery = TypedDict(
 )
 
 
+EcListSriSyncRunsQuery = TypedDict(
+    "EcListSriSyncRunsQuery",
+    {
+        "limit": NotRequired[int],
+        "cursor": NotRequired[str],
+        "created_at[gte]": NotRequired[str],
+        "created_at[lte]": NotRequired[str],
+        "updated_at[gte]": NotRequired[str],
+        "updated_at[lte]": NotRequired[str],
+    },
+)
+
+
 EcListDraftsQuery = TypedDict(
     "EcListDraftsQuery",
     {
@@ -12978,6 +13054,33 @@ class ReceivedDocumentUpdatedEvent(TypedDict):
     data: ReceivedDocumentUpdatedData
 
 
+class SriSyncCompletedEvent(TypedDict):
+    id: str
+    type: Literal["sri_sync.completed"]
+    api_version: Literal["1"]
+    timestamp: str
+    replay: NotRequired[Literal[True]]
+    data: SriSyncRun
+
+
+class SriSyncFailedEvent(TypedDict):
+    id: str
+    type: Literal["sri_sync.failed"]
+    api_version: Literal["1"]
+    timestamp: str
+    replay: NotRequired[Literal[True]]
+    data: SriSyncRun
+
+
+class SriSyncNeedsVerificationEvent(TypedDict):
+    id: str
+    type: Literal["sri_sync.needs_verification"]
+    api_version: Literal["1"]
+    timestamp: str
+    replay: NotRequired[Literal[True]]
+    data: SriSyncRun
+
+
 class SeriesCreatedEvent(TypedDict):
     id: str
     type: Literal["series.created"]
@@ -13166,6 +13269,9 @@ KnownEvent = (
     | ImportFailedEvent
     | ReceivedDocumentCreatedEvent
     | ReceivedDocumentUpdatedEvent
+    | SriSyncCompletedEvent
+    | SriSyncFailedEvent
+    | SriSyncNeedsVerificationEvent
     | SeriesCreatedEvent
     | SeriesGapDetectedEvent
     | SeriesDuplicateDetectedEvent
@@ -13222,6 +13328,9 @@ EVENT_NAMES = frozenset(
         "import.failed",
         "received_document.created",
         "received_document.updated",
+        "sri_sync.completed",
+        "sri_sync.failed",
+        "sri_sync.needs_verification",
         "series.created",
         "series.gap_detected",
         "series.duplicate_detected",
