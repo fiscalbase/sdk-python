@@ -977,6 +977,28 @@ class API:
             mode="json",
         )
 
+    async def ec_create_sri_sync(
+        self, body: t.CreateSriSync | None = None, *, idempotency_key: str | None = None
+    ) -> Result[t.SriSyncRun]:
+        "Trigger an automatic SRI received-documents sync"
+        return await self._transport.request(
+            "POST",
+            "/v1/ec/sri-sync",
+            body=body,
+            headers={"idempotency-key": key(idempotency_key, required=False)},
+            mode="json",
+        )
+
+    async def ec_list_sri_sync_runs(
+        self, query: t.EcListSriSyncRunsQuery | None = None
+    ) -> Result[t.SriSyncRunList]:
+        "List SRI received-document sync runs"
+        return await self._transport.request("GET", "/v1/ec/sri-sync", query=query, mode="json")
+
+    async def ec_get_sri_sync_run(self, id: str) -> Result[t.SriSyncRun]:
+        "Get one SRI sync run"
+        return await self._transport.request("GET", f"/v1/ec/sri-sync/{segment(id)}", mode="json")
+
     async def ec_create_draft(
         self, body: t.CreateDraft, *, idempotency_key: str | None = None
     ) -> Result[t.Draft]:
