@@ -96,13 +96,12 @@ El `201` confirma que se emitió la factura; la autorización del SRI puede lleg
 | Recurso | Operaciones |
 | --- | --- |
 | `invoices`, `credit_notes`, `debit_notes`, `withholdings`, `delivery_notes`, `purchase_settlements` | `preview(body)`, `create(body, idempotency_key=...)` y `resubmit(id, body, idempotency_key=...)` |
-| `invoices.returnable(id)` | Cantidades que aún puedes devolver de una factura autorizada y saldo cuando corresponde |
 | `documents` | `get`, `list`, `iterate`, `xml`, `pdf` |
-| `quotes` | `create`, `list`, `get`, `update`, `delete`, `send`, `accept`, `duplicate`, `convert`, `pdf` |
+| `quotes` | `create`, `list`, `get`, `update`, `delete`, `send`, `accept`, `convert`, `pdf` |
 | `taxpayers.lookup(identificacion)` | Consulta de solo lectura por RUC o cédula |
 | `account.me()` | Negocio y ambiente de la clave |
 
-`resubmit` corrige un comprobante devuelto o no autorizado. Para una devolución parcial, consulta `invoices.returnable(id)` y referencia la factura original de Fiscalbase mediante `modified_document.document_id` al emitir la nota de crédito. La nota no mueve dinero en la pasarela de pago.
+`resubmit` corrige un comprobante devuelto o no autorizado. Para una devolución parcial, referencia la factura original de Fiscalbase mediante `modified_document.document_id` al emitir la nota de crédito. La nota no mueve dinero en la pasarela de pago.
 
 Una proforma se crea con `quotes.create({"document": ..., "valid_until": ...})`. Enviarla con `quotes.send(id, {})` o aceptarla con `quotes.accept(id)` no emite una factura. `await fb.quotes.convert(id, {}, idempotency_key=...)` sí la emite; conserva la clave de conversión. Puedes consultar después la referencia `invoice` con `quotes.get(id)`.
 

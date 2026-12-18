@@ -97,7 +97,7 @@ async def test_ambiguous_write_replays_identical_request(failure):
 
     async with client(handle) as sdk:
         result = await sdk.invoices.create(
-            body, idempotency_key="one", preview_id="p", emission_point="e", draft="d"
+            body, idempotency_key="one", preview_id="p", emission_point="e"
         )
     assert result.data["id"] == "original"
     assert len(sent) == 2 and sent[0] == sent[1]
@@ -155,12 +155,11 @@ async def test_never_replay_unsafe_operations_or_multipart():
             sdk.quotes.update("q", {}),
             sdk.quotes.delete("q"),
             sdk.quotes.accept("q", idempotency_key="one"),
-            sdk.quotes.duplicate("q", idempotency_key="two"),
             sdk.api.ec_create_import(files=[("sample.xml", b"<xml/>")], idempotency_key="import"),
         ]:
             with pytest.raises(httpx.ReadError):
                 await operation
-    assert len(calls) == 7
+    assert len(calls) == 6
     assert calls[-1].headers["content-type"].startswith("multipart/form-data;")
     assert b'name="file"; filename="sample.xml"' in calls[-1].content
     assert b"<xml/>" in calls[-1].content

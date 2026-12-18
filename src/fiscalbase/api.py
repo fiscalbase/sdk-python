@@ -54,7 +54,7 @@ class API:
             "POST",
             f"/v1/ec/documents/{segment(id)}/annul",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -72,7 +72,7 @@ class API:
         return await self._transport.request(
             "POST",
             f"/v1/ec/documents/{segment(id)}/renumber",
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -90,7 +90,7 @@ class API:
         return await self._transport.request(
             "POST",
             f"/v1/ec/documents/{segment(id)}/refresh-status",
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -102,7 +102,7 @@ class API:
             "POST",
             f"/v1/ec/documents/{segment(id)}/email",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -131,8 +131,6 @@ class API:
         body: t.CreateInvoice,
         *,
         idempotency_key: str,
-        draft: str | None = None,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[t.Invoice]:
@@ -143,9 +141,7 @@ class API:
             body=body,
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-draft": draft,
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -171,7 +167,7 @@ class API:
             "POST",
             f"/v1/ec/invoices/{segment(id)}/resubmit",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -180,8 +176,6 @@ class API:
         body: t.CreateCreditNote,
         *,
         idempotency_key: str,
-        draft: str | None = None,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[t.CreditNote]:
@@ -192,9 +186,7 @@ class API:
             body=body,
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-draft": draft,
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -220,7 +212,7 @@ class API:
             "POST",
             f"/v1/ec/credit-notes/{segment(id)}/resubmit",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -229,8 +221,6 @@ class API:
         body: t.CreateDebitNote,
         *,
         idempotency_key: str,
-        draft: str | None = None,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[t.DebitNote]:
@@ -241,9 +231,7 @@ class API:
             body=body,
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-draft": draft,
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -269,7 +257,7 @@ class API:
             "POST",
             f"/v1/ec/debit-notes/{segment(id)}/resubmit",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -278,8 +266,6 @@ class API:
         body: t.CreateWithholding,
         *,
         idempotency_key: str,
-        draft: str | None = None,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[t.Withholding]:
@@ -290,9 +276,7 @@ class API:
             body=body,
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-draft": draft,
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -318,7 +302,7 @@ class API:
             "POST",
             f"/v1/ec/withholdings/{segment(id)}/resubmit",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -327,8 +311,6 @@ class API:
         body: t.CreateDeliveryNote,
         *,
         idempotency_key: str,
-        draft: str | None = None,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[t.DeliveryNote]:
@@ -339,9 +321,7 @@ class API:
             body=body,
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-draft": draft,
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -367,7 +347,7 @@ class API:
             "POST",
             f"/v1/ec/delivery-notes/{segment(id)}/resubmit",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -376,8 +356,6 @@ class API:
         body: t.CreatePurchaseSettlement,
         *,
         idempotency_key: str,
-        draft: str | None = None,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[t.PurchaseSettlement]:
@@ -388,9 +366,7 @@ class API:
             body=body,
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-draft": draft,
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -416,14 +392,8 @@ class API:
             "POST",
             f"/v1/ec/purchase-settlements/{segment(id)}/resubmit",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
-        )
-
-    async def ec_get_invoice_returnable(self, id: str) -> Result[t.Returnable]:
-        "What can still be returned of an invoice"
-        return await self._transport.request(
-            "GET", f"/v1/ec/invoices/{segment(id)}/returnable", mode="json"
         )
 
     async def ec_get_taxpayer(self, identification: str) -> Result[t.Taxpayer]:
@@ -446,7 +416,7 @@ class API:
             "POST",
             "/v1/ec/contacts",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -474,7 +444,7 @@ class API:
             "POST",
             "/v1/ec/products",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -486,46 +456,6 @@ class API:
         "Change a product"
         return await self._transport.request(
             "PATCH", f"/v1/ec/products/{segment(id)}", body=body, mode="json"
-        )
-
-    async def ec_list_product_categories(
-        self, query: t.EcListProductCategoriesQuery | None = None
-    ) -> Result[t.ProductCategoryList]:
-        "List the product categories"
-        return await self._transport.request(
-            "GET", "/v1/ec/product-categories", query=query, mode="json"
-        )
-
-    async def ec_create_product_category(
-        self, body: t.CreateProductCategory, *, idempotency_key: str | None = None
-    ) -> Result[t.ProductCategory]:
-        "Add a product category"
-        return await self._transport.request(
-            "POST",
-            "/v1/ec/product-categories",
-            body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
-            mode="json",
-        )
-
-    async def ec_get_product_category(self, id: str) -> Result[t.ProductCategory]:
-        "Retrieve a product category"
-        return await self._transport.request(
-            "GET", f"/v1/ec/product-categories/{segment(id)}", mode="json"
-        )
-
-    async def ec_update_product_category(
-        self, id: str, body: t.UpdateProductCategory
-    ) -> Result[t.ProductCategory]:
-        "Change a product category"
-        return await self._transport.request(
-            "PATCH", f"/v1/ec/product-categories/{segment(id)}", body=body, mode="json"
-        )
-
-    async def ec_delete_product_category(self, id: str) -> Result[None]:
-        "Delete a product category"
-        return await self._transport.request(
-            "DELETE", f"/v1/ec/product-categories/{segment(id)}", mode="empty"
         )
 
     async def ec_list_stock_levels(
@@ -550,7 +480,7 @@ class API:
             "POST",
             "/v1/ec/stock-adjustments",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -573,7 +503,7 @@ class API:
             "POST",
             "/v1/ec/stock-counts",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -585,7 +515,7 @@ class API:
             "POST",
             f"/v1/ec/documents/{segment(id)}/collections",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=True)},
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
             mode="json",
         )
 
@@ -619,7 +549,7 @@ class API:
             "POST",
             f"/v1/ec/documents/{segment(id)}/applied-withholdings",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -646,7 +576,7 @@ class API:
             "POST",
             f"/v1/ec/documents/{segment(id)}/collections/{segment(collection_id)}/void",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -678,12 +608,10 @@ class API:
             "GET", f"/v1/ec/received-documents/{segment(id)}/xml", mode="text"
         )
 
-    async def ec_set_settlement_tax_support(
-        self, id: str, body: t.EcSetSettlementTaxSupportBody
-    ) -> Result[None]:
-        "Set a purchase settlement's tax support"
+    async def ec_download_received_document_pdf(self, id: str) -> Result[bytes]:
+        "Download a received document's RIDE PDF"
         return await self._transport.request(
-            "PUT", f"/v1/ec/purchase-settlements/{segment(id)}/tax-support", body=body, mode="empty"
+            "GET", f"/v1/ec/received-documents/{segment(id)}/pdf", mode="bytes"
         )
 
     async def ec_get_ats(self, period: str) -> Result[t.Ats]:
@@ -769,7 +697,7 @@ class API:
         return await self._transport.request(
             "POST",
             f"/v1/webhook-endpoints/{segment(id)}/deliveries/{segment(delivery_id)}/resend",
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -781,7 +709,7 @@ class API:
             "POST",
             "/v1/webhook-endpoints",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -825,7 +753,7 @@ class API:
             "POST",
             f"/v1/webhook-endpoints/{segment(id)}/rotate-secret",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -837,7 +765,7 @@ class API:
             "POST",
             f"/v1/webhook-endpoints/{segment(id)}/replay",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -846,7 +774,7 @@ class API:
     ) -> AbstractAsyncContextManager[httpx.Response]:
         "Stream events"
         return self._transport.stream(
-            "GET", "/v1/events", query=query, headers={"last-event-id": last_event_id}
+            "GET", "/v1/events", query=query, headers={"Last-Event-ID": last_event_id}
         )
 
     async def get_event(self, id: str) -> Result[t.Event]:
@@ -856,16 +784,6 @@ class API:
     async def get_usage(self) -> Result[t.Usage]:
         "Your business's plan and usage for the month"
         return await self._transport.request("GET", "/v1/usage", mode="json")
-
-    async def ec_get_business(self, id: str) -> Result[t.Business]:
-        "Get a business"
-        return await self._transport.request("GET", f"/v1/ec/businesses/{segment(id)}", mode="json")
-
-    async def ec_update_business(self, id: str, body: t.UpdateBusiness) -> Result[t.Business]:
-        "Update a business"
-        return await self._transport.request(
-            "PATCH", f"/v1/ec/businesses/{segment(id)}", body=body, mode="json"
-        )
 
     async def ec_list_series(
         self, query: t.EcListSeriesQuery | None = None
@@ -881,7 +799,7 @@ class API:
             "POST",
             "/v1/ec/series",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -944,7 +862,7 @@ class API:
             "/v1/ec/imports",
             body=body,
             files=files,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -973,7 +891,7 @@ class API:
         return await self._transport.request(
             "POST",
             f"/v1/ec/imports/{segment(id)}/cancel",
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -983,9 +901,9 @@ class API:
         "Trigger an automatic SRI received-documents sync"
         return await self._transport.request(
             "POST",
-            "/v1/ec/sri-sync",
+            "/v1/ec/sri/sync-runs",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -993,11 +911,15 @@ class API:
         self, query: t.EcListSriSyncRunsQuery | None = None
     ) -> Result[t.SriSyncRunList]:
         "List SRI received-document sync runs"
-        return await self._transport.request("GET", "/v1/ec/sri-sync", query=query, mode="json")
+        return await self._transport.request(
+            "GET", "/v1/ec/sri/sync-runs", query=query, mode="json"
+        )
 
     async def ec_get_sri_sync_run(self, id: str) -> Result[t.SriSyncRun]:
         "Get one SRI sync run"
-        return await self._transport.request("GET", f"/v1/ec/sri-sync/{segment(id)}", mode="json")
+        return await self._transport.request(
+            "GET", f"/v1/ec/sri/sync-runs/{segment(id)}", mode="json"
+        )
 
     async def ec_create_draft(
         self, body: t.CreateDraft, *, idempotency_key: str | None = None
@@ -1007,7 +929,7 @@ class API:
             "POST",
             "/v1/ec/drafts",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -1038,7 +960,6 @@ class API:
         id: str,
         *,
         idempotency_key: str,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
         preview_id: str | None = None,
     ) -> Result[
@@ -1055,8 +976,7 @@ class API:
             f"/v1/ec/drafts/{segment(id)}/issue",
             query={"preview_id": preview_id},
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",
@@ -1070,7 +990,7 @@ class API:
             "POST",
             "/v1/ec/quotes",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -1100,7 +1020,7 @@ class API:
             "POST",
             f"/v1/ec/quotes/{segment(id)}/send",
             body=body,
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -1111,18 +1031,7 @@ class API:
         return await self._transport.request(
             "POST",
             f"/v1/ec/quotes/{segment(id)}/accept",
-            headers={"idempotency-key": key(idempotency_key, required=False)},
-            mode="json",
-        )
-
-    async def ec_duplicate_quote(
-        self, id: str, *, idempotency_key: str | None = None
-    ) -> Result[t.Quote]:
-        "Duplicate a quote"
-        return await self._transport.request(
-            "POST",
-            f"/v1/ec/quotes/{segment(id)}/duplicate",
-            headers={"idempotency-key": key(idempotency_key, required=False)},
+            headers={"Idempotency-Key": key(idempotency_key, required=False)},
             mode="json",
         )
 
@@ -1132,7 +1041,6 @@ class API:
         body: t.ConvertQuote,
         *,
         idempotency_key: str,
-        cash_shift: str | None = None,
         emission_point: str | None = None,
     ) -> Result[t.Invoice]:
         "Issue the factura a quote becomes"
@@ -1141,8 +1049,7 @@ class API:
             f"/v1/ec/quotes/{segment(id)}/convert",
             body=body,
             headers={
-                "idempotency-key": key(idempotency_key, required=True),
-                "fiscalbase-cash-shift": cash_shift,
+                "Idempotency-Key": key(idempotency_key, required=True),
                 "Fiscalbase-Emission-Point": emission_point,
             },
             mode="json",

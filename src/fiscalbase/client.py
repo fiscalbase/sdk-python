@@ -31,7 +31,6 @@ class Invoices:
         self.preview = api.ec_preview_invoice
         self.create = api.ec_create_invoice
         self.resubmit = api.ec_resubmit_invoice
-        self.returnable = api.ec_get_invoice_returnable
 
 
 class CreditNotes:
@@ -78,7 +77,6 @@ class Quotes:
         self.delete = api.ec_delete_quote
         self.send = api.ec_send_quote
         self.accept = api.ec_accept_quote
-        self.duplicate = api.ec_duplicate_quote
         self.convert = api.ec_convert_quote
         self.pdf = api.ec_download_quote_pdf
 

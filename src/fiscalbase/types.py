@@ -4139,7 +4139,7 @@ class SriSyncRunTriggeredBy(TypedDict):
 SriSyncRun = TypedDict(
     "SriSyncRun",
     {
-        "object": Literal["sri_sync"],
+        "object": Literal["sri_sync_run"],
         "id": str,
         "business_id": str,
         "environment": Literal["live"],
@@ -4314,6 +4314,8 @@ class Business(TypedDict):
     special_taxpayer_resolution: str | None
     withholding_agent_resolution: str | None
     large_taxpayer_resolution: str | None
+    registry_status: Literal["verified", "pending", "attention"]
+    registry_issue: Literal["ruc_not_registered", "ruc_not_active", "ruc_flagged"] | None
     certificate: Certificate | None
     issuing: BusinessIssuing
     portal_url: str
@@ -4836,7 +4838,7 @@ class CreateInvoiceBuyerVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateInvoiceBuyerVariant3(TypedDict):
@@ -4844,7 +4846,7 @@ class CreateInvoiceBuyerVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateInvoiceBuyerVariant4(TypedDict):
@@ -4852,7 +4854,7 @@ class CreateInvoiceBuyerVariant4(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateInvoiceBuyerVariant5(TypedDict):
@@ -5709,7 +5711,7 @@ class ResubmitInvoiceBuyerVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitInvoiceBuyerVariant3(TypedDict):
@@ -5717,7 +5719,7 @@ class ResubmitInvoiceBuyerVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitInvoiceBuyerVariant4(TypedDict):
@@ -5725,7 +5727,7 @@ class ResubmitInvoiceBuyerVariant4(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitInvoiceBuyerVariant5(TypedDict):
@@ -6188,7 +6190,7 @@ class CreateCreditNoteBuyerVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateCreditNoteBuyerVariant2(TypedDict):
@@ -6196,7 +6198,7 @@ class CreateCreditNoteBuyerVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateCreditNoteBuyerVariant3(TypedDict):
@@ -6204,7 +6206,7 @@ class CreateCreditNoteBuyerVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateCreditNoteBuyerVariant4(TypedDict):
@@ -6534,7 +6536,7 @@ class ResubmitCreditNoteBuyerVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitCreditNoteBuyerVariant2(TypedDict):
@@ -6542,7 +6544,7 @@ class ResubmitCreditNoteBuyerVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitCreditNoteBuyerVariant3(TypedDict):
@@ -6550,7 +6552,7 @@ class ResubmitCreditNoteBuyerVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitCreditNoteBuyerVariant4(TypedDict):
@@ -6728,7 +6730,7 @@ class CreateDebitNoteBuyerVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateDebitNoteBuyerVariant2(TypedDict):
@@ -6736,7 +6738,7 @@ class CreateDebitNoteBuyerVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateDebitNoteBuyerVariant3(TypedDict):
@@ -6744,7 +6746,7 @@ class CreateDebitNoteBuyerVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateDebitNoteBuyerVariant4(TypedDict):
@@ -7093,7 +7095,7 @@ class ResubmitDebitNoteBuyerVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitDebitNoteBuyerVariant2(TypedDict):
@@ -7101,7 +7103,7 @@ class ResubmitDebitNoteBuyerVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitDebitNoteBuyerVariant3(TypedDict):
@@ -7109,7 +7111,7 @@ class ResubmitDebitNoteBuyerVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitDebitNoteBuyerVariant4(TypedDict):
@@ -7295,7 +7297,7 @@ class CreateWithholdingSupplierVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateWithholdingSupplierVariant2(TypedDict):
@@ -7303,7 +7305,7 @@ class CreateWithholdingSupplierVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateWithholdingSupplierVariant3(TypedDict):
@@ -7311,7 +7313,7 @@ class CreateWithholdingSupplierVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreateWithholdingSupplierVariant4(TypedDict):
@@ -7780,6 +7782,7 @@ class CreateWithholdingSimulate(TypedDict):
 
 
 class CreateWithholding(TypedDict):
+    fiscal_period: NotRequired[str]
     supplier: (
         CreateWithholdingSupplierVariant1
         | CreateWithholdingSupplierVariant2
@@ -8228,7 +8231,7 @@ class ResubmitWithholdingSupplierVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitWithholdingSupplierVariant2(TypedDict):
@@ -8236,7 +8239,7 @@ class ResubmitWithholdingSupplierVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitWithholdingSupplierVariant3(TypedDict):
@@ -8244,7 +8247,7 @@ class ResubmitWithholdingSupplierVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitWithholdingSupplierVariant4(TypedDict):
@@ -8713,6 +8716,7 @@ class ResubmitWithholdingSimulate(TypedDict):
 
 
 class ResubmitWithholding(TypedDict):
+    fiscal_period: NotRequired[str]
     supplier: (
         ResubmitWithholdingSupplierVariant1
         | ResubmitWithholdingSupplierVariant2
@@ -8804,7 +8808,7 @@ class CreateDeliveryNoteRecipientsItem(TypedDict):
     identification: str
     name: str
     address: str
-    email: str
+    email: NotRequired[str]
     reason: str
     route: NotRequired[str]
     customs_document: NotRequired[str]
@@ -9049,7 +9053,7 @@ class ResubmitDeliveryNoteRecipientsItem(TypedDict):
     identification: str
     name: str
     address: str
-    email: str
+    email: NotRequired[str]
     reason: str
     route: NotRequired[str]
     customs_document: NotRequired[str]
@@ -9102,7 +9106,7 @@ class CreatePurchaseSettlementSupplierVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreatePurchaseSettlementSupplierVariant2(TypedDict):
@@ -9110,7 +9114,7 @@ class CreatePurchaseSettlementSupplierVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreatePurchaseSettlementSupplierVariant3(TypedDict):
@@ -9118,7 +9122,7 @@ class CreatePurchaseSettlementSupplierVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class CreatePurchaseSettlementSupplierVariant4(TypedDict):
@@ -9716,7 +9720,7 @@ class ResubmitPurchaseSettlementSupplierVariant1(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitPurchaseSettlementSupplierVariant2(TypedDict):
@@ -9724,7 +9728,7 @@ class ResubmitPurchaseSettlementSupplierVariant2(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitPurchaseSettlementSupplierVariant3(TypedDict):
@@ -9732,7 +9736,7 @@ class ResubmitPurchaseSettlementSupplierVariant3(TypedDict):
     identification: str
     name: str
     address: NotRequired[str]
-    email: str
+    email: NotRequired[str]
 
 
 class ResubmitPurchaseSettlementSupplierVariant4(TypedDict):
@@ -10012,26 +10016,6 @@ class ResubmitPurchaseSettlement(TypedDict):
     simulate: NotRequired[ResubmitPurchaseSettlementSimulate]
 
 
-class ReturnableLine(TypedDict):
-    product_id: str | None
-    line_index: int
-    code: str | None
-    description: str
-    unit: str | None
-    unit_price: str
-    quantity_sold: str
-    quantity_returned: str
-    quantity_left: str
-
-
-class Returnable(TypedDict):
-    object: Literal["returnable"]
-    invoice_id: str
-    currency: str
-    credit_balance: str | None
-    lines: list[ReturnableLine]
-
-
 class RucRegistrationEstablishmentsItem(TypedDict):
     code: str
     trade_name: str | None
@@ -10214,7 +10198,6 @@ class Product(TypedDict):
     unit: str | None
     taxes: list[ProductTaxesItemVariant1 | ProductTaxesItemVariant2 | ProductTaxesItemVariant3]
     additional_info: list[ProductAdditionalInfoItem]
-    category_id: str | None
     favorite: bool
     position: int
     image: ProductImage | None
@@ -10225,15 +10208,11 @@ class Product(TypedDict):
     updated_at: str
 
 
-class ProductPage(TypedDict):
+class ProductList(TypedDict):
     object: Literal["list"]
     data: list[Product]
     next_cursor: str | None
     prev_cursor: str | None
-
-
-class ProductList(ProductPage):
-    fallback: NotRequired[ProductPage]
 
 
 class CreateProductTaxesItemVariant1(TypedDict):
@@ -10345,7 +10324,6 @@ class CreateProduct(TypedDict):
         | CreateProductTaxesItemVariant3
     ]
     additional_info: NotRequired[list[CreateProductAdditionalInfoItem]]
-    category_id: NotRequired[str]
     favorite: NotRequired[bool]
     position: NotRequired[int]
     tourism_service: NotRequired[bool]
@@ -10463,40 +10441,11 @@ class UpdateProduct(TypedDict):
         ]
     ]
     additional_info: NotRequired[list[UpdateProductAdditionalInfoItem]]
-    category_id: NotRequired[str | None]
     favorite: NotRequired[bool]
     position: NotRequired[int]
     tourism_service: NotRequired[bool]
     tracks_stock: NotRequired[bool]
     archived: NotRequired[bool]
-
-
-class ProductCategory(TypedDict):
-    id: str
-    object: Literal["product_category"]
-    business_id: str
-    environment: Literal["sandbox", "test", "live"]
-    name: str
-    position: int
-    created_at: str
-    updated_at: str
-
-
-class ProductCategoryList(TypedDict):
-    object: Literal["list"]
-    data: list[ProductCategory]
-    next_cursor: str | None
-    prev_cursor: str | None
-
-
-class CreateProductCategory(TypedDict):
-    name: str
-    position: NotRequired[int]
-
-
-class UpdateProductCategory(TypedDict):
-    name: NotRequired[str]
-    position: NotRequired[int]
 
 
 class StockLevelList(TypedDict):
@@ -11926,26 +11875,12 @@ class CreateWebhookReplay(TypedDict):
 
 
 class Event(TypedDict):
+    object: Literal["event"]
     id: str
     type: str
     api_version: Literal["1"]
     timestamp: str
     data: dict[str, object]
-
-
-class UpdateBusiness(TypedDict):
-    legal_name: NotRequired[str]
-    regime: NotRequired[Literal["general", "rimpe_emprendedor", "rimpe_negocio_popular"]]
-    keeps_accounting: NotRequired[bool]
-    trade_name: NotRequired[str | None]
-    head_office_address: NotRequired[str]
-    head_office_phone: NotRequired[str | None]
-    head_office_email: NotRequired[str | None]
-    reply_to_email: NotRequired[str | None]
-    footer_legend: NotRequired[str | None]
-    special_taxpayer_resolution: NotRequired[str | None]
-    withholding_agent_resolution: NotRequired[str | None]
-    large_taxpayer_resolution: NotRequired[str | None]
 
 
 class SeriesList(TypedDict):
@@ -12141,9 +12076,7 @@ class ImportItemList(TypedDict):
     prev_cursor: str | None
 
 
-CreateSriSync = TypedDict(
-    "CreateSriSync", {"from": NotRequired[str], "to": NotRequired[str], "force": NotRequired[bool]}
-)
+CreateSriSync = TypedDict("CreateSriSync", {"from": NotRequired[str], "to": NotRequired[str]})
 
 
 class SriSyncRunList(TypedDict):
@@ -12151,11 +12084,6 @@ class SriSyncRunList(TypedDict):
     data: list[SriSyncRun]
     next_cursor: str | None
     prev_cursor: str | None
-
-
-class DraftHandoff(TypedDict):
-    device_id: str
-    offer_id: str
 
 
 class Draft(TypedDict):
@@ -12173,8 +12101,6 @@ class Draft(TypedDict):
     environment: Literal["sandbox", "test", "live"]
     document: dict[str, object]
     source: Literal["composer", "counter"]
-    collection_device_id: NotRequired[str | None]
-    handoff: NotRequired[DraftHandoff | None]
     created_at: str
     updated_at: str
 
@@ -12331,24 +12257,9 @@ EcListProductsQuery = TypedDict(
         "limit": NotRequired[int],
         "cursor": NotRequired[str],
         "q": NotRequired[str],
-        "category_id": NotRequired[str],
         "barcode": NotRequired[str],
         "favorite": NotRequired[Literal["true", "false"]],
-        "fallback": NotRequired[Literal["all"]],
         "archived": NotRequired[Literal["true", "false"]],
-        "created_at[gte]": NotRequired[str],
-        "created_at[lte]": NotRequired[str],
-        "updated_at[gte]": NotRequired[str],
-        "updated_at[lte]": NotRequired[str],
-    },
-)
-
-
-EcListProductCategoriesQuery = TypedDict(
-    "EcListProductCategoriesQuery",
-    {
-        "limit": NotRequired[int],
-        "cursor": NotRequired[str],
         "created_at[gte]": NotRequired[str],
         "created_at[lte]": NotRequired[str],
         "updated_at[gte]": NotRequired[str],
@@ -12489,15 +12400,6 @@ EcListReceivedDocumentsQuery = TypedDict(
         "updated_at[lte]": NotRequired[str],
     },
 )
-
-
-class EcSetSettlementTaxSupportBody(TypedDict):
-    tax_support: (
-        Literal[
-            "10", "11", "12", "13", "14", "15", "01", "02", "03", "04", "05", "06", "07", "08", "09"
-        ]
-        | None
-    )
 
 
 class EcListCatalogEntriesQuery(TypedDict):

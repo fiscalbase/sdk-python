@@ -17,7 +17,7 @@ OPERATIONS = [
 
 
 def test_contract_surface():
-    assert len(OPERATIONS) == 115
+    assert len(OPERATIONS) == 106
     assert all(hasattr(types, name) for name in SPEC["components"]["schemas"])
     assert types.EVENT_NAMES == SPEC["webhooks"].keys()
     assert len(types.EVENT_NAMES) == 54
@@ -110,8 +110,6 @@ async def test_family_bindings(name, singular):
         else:
             assert req.url.params["preview_id"] == "preview"
             assert req.headers["fiscalbase-emission-point"] == ""
-            assert req.headers["fiscalbase-draft"] == ""
-            assert req.headers["fiscalbase-cash-shift"] == "none"
             assert req.headers["idempotency-key"] == "sale"
         return httpx.Response(200, json={})
 
@@ -124,8 +122,6 @@ async def test_family_bindings(name, singular):
             idempotency_key="sale",
             preview_id="preview",
             emission_point="",
-            draft="",
-            cash_shift="none",
         )
         await family.resubmit("one", body, idempotency_key="correction")
         assert family.create == getattr(sdk.api, "ec_create_" + singular)
@@ -144,7 +140,6 @@ async def test_other_named_operations_share_tested_contract_methods():
         for resource, names in [
             (sdk.account, {"me": "get_me"}),
             (sdk.taxpayers, {"lookup": "ec_get_taxpayer"}),
-            (sdk.invoices, {"returnable": "ec_get_invoice_returnable"}),
             (
                 sdk.documents,
                 {
@@ -164,7 +159,6 @@ async def test_other_named_operations_share_tested_contract_methods():
                     "delete": "ec_delete_quote",
                     "send": "ec_send_quote",
                     "accept": "ec_accept_quote",
-                    "duplicate": "ec_duplicate_quote",
                     "convert": "ec_convert_quote",
                     "pdf": "ec_download_quote_pdf",
                 },

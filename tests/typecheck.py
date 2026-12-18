@@ -30,8 +30,6 @@ async def workflows(
         sale, preview_id=preview.data["preview_id"], idempotency_key="sale"
     )
     assert_type(invoice, Result[types.Invoice])
-    remaining = await sdk.invoices.returnable(invoice.data["id"])
-    assert_type(remaining.data, types.Returnable)
     await sdk.credit_notes.preview(credit)
     issued = await sdk.credit_notes.create(credit, idempotency_key="credit")
     fixed = await sdk.credit_notes.resubmit(issued.data["id"], revised, idempotency_key="fix")
