@@ -10187,7 +10187,6 @@ class Product(TypedDict):
     business_id: str
     environment: Literal["sandbox", "test", "live"]
     description: str
-    price_with_iva: str | None
     unit_price: str | None
     currency: str
     tourism_service: bool
@@ -10312,7 +10311,7 @@ class CreateProductAdditionalInfoItem(TypedDict):
 
 class CreateProduct(TypedDict):
     description: str
-    price_with_iva: NotRequired[str]
+    unit_price: NotRequired[str]
     sold_by: NotRequired[Literal["unit", "weight", "open_price"]]
     barcode: NotRequired[str]
     code: NotRequired[str]
@@ -10427,7 +10426,7 @@ class UpdateProductAdditionalInfoItem(TypedDict):
 
 class UpdateProduct(TypedDict):
     description: NotRequired[str]
-    price_with_iva: NotRequired[str | None]
+    unit_price: NotRequired[str | None]
     sold_by: NotRequired[Literal["unit", "weight", "open_price"]]
     barcode: NotRequired[str | None]
     code: NotRequired[str | None]
