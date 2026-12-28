@@ -5,14 +5,36 @@ build-backend = "hatchling.build"
 [project]
 name = "fiscalbase"
 version = "1.4.0"
-description = "Cliente Python de la API de facturación electrónica de Fiscalbase"
+description = "Official async Python SDK for Fiscalbase: Ecuador SRI electronic invoicing, RUC/cédula lookup, and webhooks."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+keywords = [
+  "fiscalbase",
+  "ecuador",
+  "sri",
+  "facturacion-electronica",
+  "electronic-invoicing",
+  "ruc",
+  "sdk",
+  "api",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
 dependencies = ["httpx>=0.28.1,<0.29", "standardwebhooks>=1.4.2,<2"]
 
 [project.urls]
+Homepage = "https://fiscalbase.io/api-facturacion-electronica-sri-ecuador"
 Repository = "https://github.com/fiscalbase/sdk-python"
 Documentation = "https://docs.fiscalbase.io/reference"
 
