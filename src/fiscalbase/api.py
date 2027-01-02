@@ -18,16 +18,7 @@ class API:
         "List documents of every type"
         return await self._transport.request("GET", "/v1/ec/documents", query=query, mode="json")
 
-    async def ec_get_document(
-        self, id: str
-    ) -> Result[
-        t.Invoice
-        | t.CreditNote
-        | t.DebitNote
-        | t.Withholding
-        | t.DeliveryNote
-        | t.PurchaseSettlement
-    ]:
+    async def ec_get_document(self, id: str) -> Result[t.Document]:
         "Retrieve a document of any type"
         return await self._transport.request("GET", f"/v1/ec/documents/{segment(id)}", mode="json")
 
@@ -41,14 +32,7 @@ class API:
 
     async def ec_annul_document(
         self, id: str, body: t.Annulment, *, idempotency_key: str | None = None
-    ) -> Result[
-        t.Invoice
-        | t.CreditNote
-        | t.DebitNote
-        | t.Withholding
-        | t.DeliveryNote
-        | t.PurchaseSettlement
-    ]:
+    ) -> Result[t.Document]:
         "Record a document's annulment"
         return await self._transport.request(
             "POST",
@@ -58,16 +42,7 @@ class API:
             mode="json",
         )
 
-    async def ec_renumber_document(
-        self, id: str, *, idempotency_key: str
-    ) -> Result[
-        t.Invoice
-        | t.CreditNote
-        | t.DebitNote
-        | t.Withholding
-        | t.DeliveryNote
-        | t.PurchaseSettlement
-    ]:
+    async def ec_renumber_document(self, id: str, *, idempotency_key: str) -> Result[t.Document]:
         "Renumber a document"
         return await self._transport.request(
             "POST",
@@ -78,14 +53,7 @@ class API:
 
     async def ec_refresh_document_status(
         self, id: str, *, idempotency_key: str | None = None
-    ) -> Result[
-        t.Invoice
-        | t.CreditNote
-        | t.DebitNote
-        | t.Withholding
-        | t.DeliveryNote
-        | t.PurchaseSettlement
-    ]:
+    ) -> Result[t.Document]:
         "Check a document's status now"
         return await self._transport.request(
             "POST",
@@ -614,14 +582,18 @@ class API:
             "GET", f"/v1/ec/received-documents/{segment(id)}/pdf", mode="bytes"
         )
 
-    async def ec_get_ats(self, period: str) -> Result[t.Ats]:
+    async def ec_get_ats(self, period: str, query: t.EcGetAtsQuery | None = None) -> Result[t.Ats]:
         "Preview an ATS"
-        return await self._transport.request("GET", f"/v1/ec/ats/{segment(period)}", mode="json")
+        return await self._transport.request(
+            "GET", f"/v1/ec/ats/{segment(period)}", query=query, mode="json"
+        )
 
-    async def ec_download_ats(self, period: str) -> Result[bytes]:
+    async def ec_download_ats(
+        self, period: str, query: t.EcDownloadAtsQuery | None = None
+    ) -> Result[bytes]:
         "Download an ATS"
         return await self._transport.request(
-            "GET", f"/v1/ec/ats/{segment(period)}/file", mode="bytes"
+            "GET", f"/v1/ec/ats/{segment(period)}/file", query=query, mode="bytes"
         )
 
     async def ec_get_sri_invoice(self, access_key: str) -> Result[t.SriInvoice]:
@@ -673,6 +645,24 @@ class API:
     async def get_me(self) -> Result[t.Me]:
         "Who is calling"
         return await self._transport.request("GET", "/v1/me", mode="json")
+
+    async def create_sandbox(
+        self, body: t.CreateSandbox, *, idempotency_key: str
+    ) -> Result[t.Sandbox]:
+        "Provision an autonomous Sandbox account"
+        return await self._transport.request(
+            "POST",
+            "/v1/sandboxes",
+            body=body,
+            headers={"Idempotency-Key": key(idempotency_key, required=True)},
+            mode="json",
+        )
+
+    async def claim_sandbox(self, id: str, body: t.ClaimSandbox) -> Result[t.SandboxClaim]:
+        "Claim a Sandbox with the emailed code"
+        return await self._transport.request(
+            "POST", f"/v1/sandboxes/{segment(id)}/claim", body=body, mode="json"
+        )
 
     async def list_webhook_deliveries(
         self, id: str, query: t.ListWebhookDeliveriesQuery | None = None
@@ -962,14 +952,7 @@ class API:
         idempotency_key: str,
         emission_point: str | None = None,
         preview_id: str | None = None,
-    ) -> Result[
-        t.Invoice
-        | t.CreditNote
-        | t.DebitNote
-        | t.Withholding
-        | t.DeliveryNote
-        | t.PurchaseSettlement
-    ]:
+    ) -> Result[t.Document]:
         "Issue a draft"
         return await self._transport.request(
             "POST",

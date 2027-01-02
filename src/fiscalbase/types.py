@@ -1703,6 +1703,7 @@ class PurchaseSettlement(TypedDict):
     issue_date: str
     supplier: PurchaseSettlementSupplier
     payments: list[PurchaseSettlementPaymentsItem]
+    iva_collected_by: Literal["card_issuer", "supplier", "none"]
     reimbursement: PurchaseSettlementReimbursement | None
     negotiable: PurchaseSettlementNegotiable | None
     fiscal_machine: PurchaseSettlementFiscalMachine | None
@@ -4015,6 +4016,7 @@ class PurchaseSettlementContent(TypedDict):
     issue_date: str
     supplier: PurchaseSettlementContentSupplier
     payments: list[PurchaseSettlementContentPaymentsItem]
+    iva_collected_by: Literal["card_issuer", "supplier", "none"]
     reimbursement: PurchaseSettlementContentReimbursement | None
     negotiable: PurchaseSettlementContentNegotiable | None
     fiscal_machine: PurchaseSettlementContentFiscalMachine | None
@@ -4765,9 +4767,12 @@ class QuoteUpdatedData(Quote):
     previous_attributes: dict[str, object]
 
 
+Document = Invoice | CreditNote | DebitNote | Withholding | DeliveryNote | PurchaseSettlement
+
+
 class DocumentPage(TypedDict):
     object: Literal["list"]
-    data: list[Invoice | CreditNote | DebitNote | Withholding | DeliveryNote | PurchaseSettlement]
+    data: list[Document]
     next_cursor: str | None
     prev_cursor: str | None
 
@@ -9392,6 +9397,7 @@ class CreatePurchaseSettlement(TypedDict):
     )
     lines: list[CreatePurchaseSettlementLinesItem]
     payments: list[CreatePurchaseSettlementPaymentsItem]
+    iva_collected_by: NotRequired[Literal["card_issuer", "supplier", "none"]]
     reimbursement: NotRequired[CreatePurchaseSettlementReimbursement]
     negotiable: NotRequired[CreatePurchaseSettlementNegotiable]
     additional_discounts: NotRequired[list[CreatePurchaseSettlementAdditionalDiscountsItem]]
@@ -9399,6 +9405,7 @@ class CreatePurchaseSettlement(TypedDict):
     additional_info: NotRequired[list[CreatePurchaseSettlementAdditionalInfoItem]]
     establishment: NotRequired[str]
     emission_point: NotRequired[str]
+    issue_date: NotRequired[str]
     metadata: NotRequired[dict[str, str]]
     deliver_to: NotRequired[CreatePurchaseSettlementDeliverTo]
     simulate: NotRequired[CreatePurchaseSettlementSimulate]
@@ -9695,6 +9702,7 @@ class PurchaseSettlementPreviewDocument(TypedDict):
     issue_date: str
     supplier: PurchaseSettlementPreviewDocumentSupplier
     payments: list[PurchaseSettlementPreviewDocumentPaymentsItem]
+    iva_collected_by: Literal["card_issuer", "supplier", "none"]
     reimbursement: PurchaseSettlementPreviewDocumentReimbursement | None
     negotiable: PurchaseSettlementPreviewDocumentNegotiable | None
     fiscal_machine: PurchaseSettlementPreviewDocumentFiscalMachine | None
@@ -10006,6 +10014,7 @@ class ResubmitPurchaseSettlement(TypedDict):
     )
     lines: list[ResubmitPurchaseSettlementLinesItem]
     payments: list[ResubmitPurchaseSettlementPaymentsItem]
+    iva_collected_by: NotRequired[Literal["card_issuer", "supplier", "none"]]
     reimbursement: NotRequired[ResubmitPurchaseSettlementReimbursement]
     negotiable: NotRequired[ResubmitPurchaseSettlementNegotiable]
     additional_discounts: NotRequired[list[ResubmitPurchaseSettlementAdditionalDiscountsItem]]
@@ -11604,6 +11613,52 @@ class Me(TypedDict):
     usage: Usage | None
 
 
+class SandboxBusiness(TypedDict):
+    id: str
+    ruc: str
+    legal_name: str
+    establishment: str
+    emission_point: str
+
+
+class Sandbox(TypedDict):
+    object: Literal["sandbox"]
+    id: str
+    status: Literal["pending_claim"]
+    environment: Literal["sandbox"]
+    api_base_url: str
+    console_url: str
+    business: SandboxBusiness
+    api_key: str | None
+    api_key_prefix: str
+    expires_at: str
+    claim_code_sent: bool
+    claim_code_expires_at: str
+
+
+class SandboxAgent(TypedDict):
+    client: NotRequired[str]
+
+
+class CreateSandbox(TypedDict):
+    email: str
+    name: NotRequired[str]
+    agent: NotRequired[SandboxAgent]
+
+
+class SandboxClaim(TypedDict):
+    object: Literal["sandbox_claim"]
+    id: str
+    status: Literal["claimed"]
+    claimed_at: str
+    console_url: str
+    production_sign_up_url: str
+
+
+class ClaimSandbox(TypedDict):
+    code: str
+
+
 class WebhookDeliveryEvent(TypedDict):
     id: str
     type: str
@@ -12099,7 +12154,7 @@ class Draft(TypedDict):
     business_id: str
     environment: Literal["sandbox", "test", "live"]
     document: dict[str, object]
-    source: Literal["composer", "counter"]
+    source: Literal["composer", "counter", "paused_sale"]
     created_at: str
     updated_at: str
 
@@ -12114,7 +12169,7 @@ class CreateDraft(TypedDict):
         "purchase_settlement",
     ]
     document: dict[str, object]
-    source: NotRequired[Literal["composer", "counter"]]
+    source: NotRequired[Literal["composer", "counter", "paused_sale"]]
 
 
 class DraftList(TypedDict):
@@ -12256,6 +12311,7 @@ EcListProductsQuery = TypedDict(
         "limit": NotRequired[int],
         "cursor": NotRequired[str],
         "q": NotRequired[str],
+        "code": NotRequired[str],
         "barcode": NotRequired[str],
         "favorite": NotRequired[Literal["true", "false"]],
         "archived": NotRequired[Literal["true", "false"]],
@@ -12399,6 +12455,14 @@ EcListReceivedDocumentsQuery = TypedDict(
         "updated_at[lte]": NotRequired[str],
     },
 )
+
+
+class EcGetAtsQuery(TypedDict):
+    frequency: NotRequired[Literal["monthly"]]
+
+
+class EcDownloadAtsQuery(TypedDict):
+    frequency: NotRequired[Literal["monthly"]]
 
 
 class EcListCatalogEntriesQuery(TypedDict):

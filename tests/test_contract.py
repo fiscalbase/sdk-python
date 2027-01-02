@@ -17,7 +17,7 @@ OPERATIONS = [
 
 
 def test_contract_surface():
-    assert len(OPERATIONS) == 106
+    assert len(OPERATIONS) == 108
     assert all(hasattr(types, name) for name in SPEC["components"]["schemas"])
     assert types.EVENT_NAMES == SPEC["webhooks"].keys()
     assert len(types.EVENT_NAMES) == 54
